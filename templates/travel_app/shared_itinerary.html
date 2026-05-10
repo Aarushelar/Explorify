@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Shared Badge -->
+<div style="text-align: center; margin-bottom: 2rem;">
+    <span style="background: rgba(16, 185, 129, 0.2); color: #10b981; padding: 0.5rem 1.5rem; border-radius: 2rem; font-size: 1rem; font-weight: bold; display: inline-block;">🌍 Public Shared Itinerary</span>
+</div>
+
+<!-- Hero Section -->
+<div style="position: relative; border-radius: 1rem; overflow: hidden; height: 300px; margin-bottom: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+    <img src="{{ trip.cover_photo }}" alt="Cover" style="width: 100%; height: 100%; object-fit: cover; filter: brightness(0.6);">
+    <div style="position: absolute; bottom: 2rem; left: 2rem; width: 100%;">
+        <h1 style="font-size: 3rem; text-shadow: 2px 2px 8px rgba(0,0,0,0.8); margin-bottom: 0.5rem;">{{ trip.name }}</h1>
+        <p style="font-size: 1.2rem; color: #e2e8f0;">Planned by {{ trip.user.email }}</p>
+    </div>
+</div>
+
+<div class="glass-panel" style="max-width: 800px; margin: 0 auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h2>The Journey</h2>
+        <button class="btn" style="padding: 0.5rem 1.5rem; font-size: 1rem;" onclick="alert('Trip copied to your dashboard!')">📋 Copy to My Trips</button>
+    </div>
+    
+    <div style="border-left: 2px dashed var(--primary); padding-left: 2rem; position: relative;">
+        <!-- Day 1 -->
+        <div style="margin-bottom: 3rem; position: relative;">
+            <div style="position: absolute; left: -2.6rem; top: 0; width: 20px; height: 20px; background: var(--primary); border-radius: 50%; box-shadow: 0 0 10px var(--primary);"></div>
+            <h3 style="color: var(--accent); font-size: 1.5rem;">Day 1</h3>
+            <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 0.5rem; margin-top: 1rem; border-left: 4px solid var(--accent);">
+                <strong>Arrival & Check-in</strong><br>
+                <span style="color: #94a3b8;">Settle into the hotel.</span>
+            </div>
+            <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 0.5rem; margin-top: 1rem; border-left: 4px solid #10b981;">
+                <strong>Local Street Food Tour</strong><br>
+                <span style="color: #94a3b8;">Guided walk through the famous food district.</span>
+            </div>
+        </div>
+
+        <!-- Day 2 -->
+        <div style="margin-bottom: 2rem; position: relative;">
+            <div style="position: absolute; left: -2.6rem; top: 0; width: 20px; height: 20px; background: var(--primary); border-radius: 50%; box-shadow: 0 0 10px var(--primary);"></div>
+            <h3 style="color: var(--accent); font-size: 1.5rem;">Day 2</h3>
+            <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 0.5rem; margin-top: 1rem; border-left: 4px solid #3b82f6;">
+                <strong>Deep Sea Scuba Diving</strong><br>
+                <span style="color: #94a3b8;">Early morning dive with exotic marine life.</span>
+            </div>
+        </div>
+    </div>
+    
+    <div style="margin-top: 3rem; text-align: center; border-top: 1px solid var(--glass-border); padding-top: 2rem;">
+        <p style="color: #94a3b8;">Want to plan a trip like this?</p>
+        <a href="{% url 'home' %}" style="color: var(--primary); font-weight: bold; text-decoration: none; font-size: 1.2rem; margin-top: 0.5rem; display: inline-block;">Join Traveloop Today</a>
+    </div>
+</div>
+{% endblock %}

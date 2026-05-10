@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="display: flex; min-height: calc(100vh - 80px); margin: -2rem -5% -2rem -5%;">
+    
+    <!-- Left Side: Image / Branding -->
+    <div style="flex: 1; background: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=2021&auto=format&fit=crop') no-repeat center center/cover; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 4rem;">
+        <div style="position: absolute; top:0; left:0; right:0; bottom:0; background: linear-gradient(to top, rgba(15,23,42,1) 0%, rgba(15,23,42,0.3) 50%, rgba(15,23,42,0) 100%);"></div>
+        <div style="position: relative; z-index: 1;">
+            <h2 style="font-size: 3.5rem; font-weight: 800; color: white; margin-bottom: 1rem; line-height: 1.1;">Your journey<br>begins here.</h2>
+            <p style="color: #cbd5e1; font-size: 1.2rem; max-width: 400px;">Join thousands of travelers who plan, organize, and discover their next adventure with Explorify.</p>
+        </div>
+    </div>
+
+    <!-- Right Side: Form -->
+    <div style="flex: 1; background: #0f172a; display: flex; align-items: center; justify-content: center; padding: 2rem;">
+        <div style="width: 100%; max-width: 450px;">
+            <div style="text-align: center; margin-bottom: 2.5rem;">
+                <h2 style="font-size: 2.2rem; font-weight: 800; color: white;">Create an account</h2>
+                <p style="color: #94a3b8; margin-top: 0.5rem;">Let's get you set up to explore the world.</p>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+                
+                {% if form.errors %}
+                    <div style="background: rgba(239, 68, 68, 0.1); border-left: 4px solid #ef4444; padding: 1rem; border-radius: 0.5rem; margin-bottom: 1.5rem;">
+                        <p style="color: #fca5a5; font-weight: bold; margin-bottom: 0.5rem;">Please correct the errors below:</p>
+                        <ul style="color: #fca5a5; font-size: 0.85rem; padding-left: 1rem;">
+                        {% for field in form %}
+                            {% for error in field.errors %}
+                                <li>{{ field.label }}: {{ error }}</li>
+                            {% endfor %}
+                        {% endfor %}
+                        {% for error in form.non_field_errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                        </ul>
+                    </div>
+                {% endif %}
+
+                {% for field in form %}
+                    <div style="margin-bottom: 1.2rem;">
+                        <label style="display: block; margin-bottom: 0.4rem; font-weight: 600; color: #cbd5e1; font-size: 0.9rem;">{{ field.label }}</label>
+                        <input type="{{ field.field.widget.input_type }}" name="{{ field.html_name }}" {% if field.field.required %}required{% endif %}
+                               style="width: 100%; padding: 0.9rem 1rem; border-radius: 0.5rem; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: white; font-size: 1rem; outline: none; transition: border-color 0.3s;"
+                               onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'">
+                        
+                        {% if field.help_text %}
+                            <p style="color: #64748b; font-size: 0.75rem; margin-top: 0.4rem; line-height: 1.4;">{{ field.help_text|striptags }}</p>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+
+                <button type="submit" style="width: 100%; background: linear-gradient(135deg, #3b82f6, #8b5cf6); color: white; padding: 1rem; border-radius: 0.5rem; font-weight: bold; font-size: 1.1rem; border: none; cursor: pointer; margin-top: 1rem; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4); transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">Sign Up</button>
+            </form>
+
+            <p style="margin-top: 2rem; color: #94a3b8; font-size: 0.9rem; text-align: center;">Already have an account? <a href="{% url 'login' %}" style="color: white; font-weight: bold; text-decoration: none; border-bottom: 1px solid #3b82f6;">Log in</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

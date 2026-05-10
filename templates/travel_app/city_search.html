@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    /* Autocomplete styles */
+    .autocomplete-container {
+        position: relative;
+        width: 100%;
+        max-width: 600px;
+    }
+    .autocomplete-list {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #1e293b;
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 0.5rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        z-index: 100;
+        max-height: 300px;
+        overflow-y: auto;
+        display: none;
+    }
+    .autocomplete-item {
+        padding: 1rem;
+        color: white;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .autocomplete-item:hover {
+        background: rgba(255,255,255,0.1);
+    }
+    .autocomplete-item .title {
+        font-weight: bold;
+        font-size: 1.1rem;
+        display: block;
+    }
+    .autocomplete-item .subtitle {
+        color: #94a3b8;
+        font-size: 0.85rem;
+    }
+    
+    .zomato-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+    .zomato-card {
+        border-radius: 1rem;
+        overflow: hidden;
+        position: relative;
+        height: 350px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        cursor: pointer;
+        transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+    }
+    .zomato-card:hover {
+        transform: scale(1.05) translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+    .zomato-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.8s ease;
+    }
+    .zomato-card:hover img {
+        transform: scale(1.1);
+    }
+    .zomato-card .overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, rgba(0,0,0,0.9));
+        padding: 2rem 1.5rem;
+        transition: transform 0.4s ease;
+    }
+</style>
+
+<div class="container" style="max-width: 1200px;">
+    
+    <div style="background: linear-gradient(135deg, #1e293b, #0f172a); padding: 4rem 2rem; border-radius: 1.5rem; text-align: center; margin-bottom: 3rem; border: 1px solid rgba(255,255,255,0.05); box-shadow: 0 20px 40px rgba(0,0,0,0.3);">
+        <h1 style="font-size: 3rem; font-weight: 800; margin-bottom: 1rem; background: linear-gradient(to right, #60a5fa, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Discover Destinations</h1>
+        <p style="color: #cbd5e1; font-size: 1.2rem; margin-bottom: 2rem;">Find your next adventure using our real-time database.</p>
+        
+        <form method="GET" style="display: flex; gap: 1rem; justify-content: center; position: relative;">
+            <div class="autocomplete-container">
+                <input type="text" id="destinationInput" name="q" placeholder="Where do you want to go? (e.g. India, Italy)" value="{{ query }}" autocomplete="off"
+                       style="width: 100%; padding: 1.2rem; border-radius: 0.5rem; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.4); color: white; font-size: 1.1rem; outline: none;">
+                
+                <div class="autocomplete-list" id="autocompleteList">
+                    <!-- JS population -->
+                </div>
+            </div>
+            <button type="submit" class="btn" style="padding: 1.2rem 2.5rem; font-size: 1.1rem;">Search</button>
+        </form>
+    </div>
+
+    {% if query %}
+        <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: #cbd5e1;">Search Results for "{{ query }}"</h2>
+    {% else %}
+        <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: #cbd5e1;">Popular Destinations</h2>
+    {% endif %}
+
+    <div class="zomato-grid">
+        {% for dest in destinations %}
+        <div class="zomato-card" onclick="window.location.href='{% url 'create_trip' %}'">
+            <img src="https://loremflickr.com/600/800/{{ dest.name|urlencode }},landscape/all" alt="{{ dest.name }}">
+            <div class="overlay">
+                <h3 style="font-size: 1.8rem; font-weight: bold; margin-bottom: 0.2rem; color: white;">{{ dest.name }}</h3>
+                <p style="color: #3b82f6; font-weight: bold; margin-bottom: 0.5rem;">{{ dest.country }}</p>
+                <p style="color: #cbd5e1; font-size: 0.9rem;">{{ dest.description }}</p>
+            </div>
+        </div>
+        {% empty %}
+        <div style="grid-column: 1 / -1; text-align: center; padding: 3rem;">
+            <p style="font-size: 1.2rem; color: #94a3b8;">No destinations found matching your search. Try "India" or "Italy".</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+    const input = document.getElementById('destinationInput');
+    const list = document.getElementById('autocompleteList');
+
+    input.addEventListener('input', function() {
+        const val = this.value;
+        list.innerHTML = '';
+        if (!val) {
+            list.style.display = 'none';
+            return;
+        }
+        
+        fetch(`/travel/api/search_destinations/?q=${encodeURIComponent(val)}`)
+            .then(response => response.json())
+            .then(data => {
+                const matches = data.results;
+                if (matches.length > 0) {
+                    list.style.display = 'block';
+                    matches.forEach(item => {
+                        const div = document.createElement('div');
+                        div.className = 'autocomplete-item';
+                        div.innerHTML = `
+                            <div>
+                                <span class="title">${item.title}</span>
+                                ${item.subtitle ? `<span class="subtitle">${item.subtitle}</span>` : ''}
+                            </div>
+                            <span style="background: rgba(255,255,255,0.1); padding: 0.2rem 0.6rem; border-radius: 2rem; font-size: 0.75rem;">${item.type}</span>
+                        `;
+                        div.addEventListener('click', function() {
+                            input.value = item.title;
+                            list.style.display = 'none';
+                            input.form.submit(); // Auto-submit form when clicked
+                        });
+                        list.appendChild(div);
+                    });
+                } else {
+                    list.style.display = 'none';
+                }
+            });
+    });
+
+    document.addEventListener('click', function(e) {
+        if (e.target !== input) {
+            list.style.display = 'none';
+        }
+    });
+</script>
+{% endblock %}

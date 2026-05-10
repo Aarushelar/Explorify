@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    /* Autocomplete styles */
+    .autocomplete-container {
+        position: relative;
+        width: 100%;
+    }
+    .autocomplete-list {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        border-radius: 0.5rem;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        z-index: 100;
+        max-height: 300px;
+        overflow-y: auto;
+        display: none;
+    }
+    .autocomplete-item {
+        padding: 1rem;
+        color: #1e293b;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    .autocomplete-item:hover {
+        background: #f1f5f9;
+    }
+    .autocomplete-item .title {
+        font-weight: 500;
+        font-size: 1.1rem;
+        display: block;
+    }
+    .autocomplete-item .subtitle {
+        color: #64748b;
+        font-size: 0.85rem;
+    }
+    .badge {
+        background: #e2e8f0;
+        color: #475569;
+        padding: 0.2rem 0.8rem;
+        border-radius: 2rem;
+        font-size: 0.75rem;
+        font-weight: bold;
+    }
+</style>
+
+<div class="glass-panel" style="max-width: 600px; margin: 4rem auto; text-align: center;">
+    <h2 style="font-size: 2.5rem; margin-bottom: 2rem;">Plan a new trip</h2>
+    
+    <form method="POST" style="text-align: left;">
+        {% csrf_token %}
+        <div style="margin-bottom: 1.5rem;" class="autocomplete-container">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Where to?</label>
+            <input type="text" id="destinationInput" name="name" placeholder="e.g. Japan, Paris, Hawaii" required autocomplete="off"
+                   style="width: 100%; padding: 1.2rem; border-radius: 0.5rem; border: 2px solid #cbd5e1; background: white; color: #1e293b; font-size: 1.1rem; outline: none;">
+            
+            <div class="autocomplete-list" id="autocompleteList">
+                <!-- Javascript will populate this -->
+            </div>
+        </div>
+        
+        <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
+            <div style="flex: 1;">
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Dates (Start)</label>
+                <input type="date" name="start_date" required style="width: 100%; padding: 1rem; border-radius: 0.5rem; border: 1px solid #cbd5e1; background: white; color: #1e293b;">
+            </div>
+            <div style="flex: 1;">
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Dates (End)</label>
+                <input type="date" name="end_date" required style="width: 100%; padding: 1rem; border-radius: 0.5rem; border: 1px solid #cbd5e1; background: white; color: #1e293b;">
+            </div>
+        </div>
+        
+        <button type="submit" class="btn" style="width: 100%; background: #ef4444; padding: 1.2rem; font-size: 1.2rem; border-radius: 2rem;">Start Planning</button>
+    </form>
+</div>
+
+<script>
+    const input = document.getElementById('destinationInput');
+    const list = document.getElementById('autocompleteList');
+
+    input.addEventListener('input', function() {
+        const val = this.value;
+        list.innerHTML = '';
+        if (!val) {
+            list.style.display = 'none';
+            return;
+        }
+        
+        fetch(`/travel/api/search_destinations/?q=${encodeURIComponent(val)}`)
+            .then(response => response.json())
+            .then(data => {
+                const matches = data.results;
+                if (matches.length > 0) {
+                    list.style.display = 'block';
+                    matches.forEach(item => {
+                        const div = document.createElement('div');
+                        div.className = 'autocomplete-item';
+                        div.innerHTML = `
+                            <div>
+                                <span class="title">${item.title}</span>
+                                ${item.subtitle ? `<span class="subtitle">${item.subtitle}</span>` : ''}
+                            </div>
+                            <span class="badge">${item.type}</span>
+                        `;
+                        div.addEventListener('click', function() {
+                            input.value = item.title;
+                            list.style.display = 'none';
+                        });
+                        list.appendChild(div);
+                    });
+                } else {
+                    list.style.display = 'none';
+                }
+            });
+    });
+
+    document.addEventListener('click', function(e) {
+        if (e.target !== input) {
+            list.style.display = 'none';
+        }
+    });
+</script>
+{% endblock %}

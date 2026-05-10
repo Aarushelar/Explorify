@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 2rem auto;">
+    <h1 style="font-size: 2.5rem; margin-bottom: 2rem;">Deals and promos</h1>
+
+    <!-- Deal 1 -->
+    <div style="display: flex; align-items: center; border-bottom: 1px solid var(--glass-border); padding-bottom: 2rem; margin-bottom: 2rem;">
+        <div style="width: 150px; height: 150px; border-radius: 1rem; background: #e0e7ff; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-right: 1.5rem;">
+            <img src="https://picsum.photos/seed/beach/150/150" alt="Contest" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div style="flex: 1;">
+            <span style="background: #f59e0b; color: white; padding: 0.2rem 0.6rem; border-radius: 0.3rem; font-size: 0.7rem; font-weight: bold; text-transform: uppercase;">Official Traveloop Contest</span>
+            <h3 style="font-size: 1.4rem; margin-top: 0.5rem; margin-bottom: 0.5rem;">$1000 Dream trip contest</h3>
+            <p style="color: #94a3b8; font-size: 0.95rem; line-height: 1.4;">Planning your dream trip? Post a video about it to get free Traveloop Pro and a chance to win $1000 toward your trip!</p>
+        </div>
+        <button style="background: #ef4444; color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 2rem; font-weight: bold; cursor: pointer;">See deals</button>
+    </div>
+
+    <!-- Deal 2 -->
+    <div style="display: flex; align-items: center; border-bottom: 1px solid var(--glass-border); padding-bottom: 2rem; margin-bottom: 2rem;">
+        <div style="width: 150px; height: 150px; border-radius: 1rem; overflow: hidden; margin-right: 1.5rem;">
+            <img src="https://picsum.photos/seed/car/150/150" alt="Hertz" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div style="flex: 1;">
+            <span style="background: #f59e0b; color: white; padding: 0.2rem 0.6rem; border-radius: 0.3rem; font-size: 0.7rem; font-weight: bold; text-transform: uppercase;">Pro Only Deal</span>
+            <h3 style="font-size: 1.4rem; margin-top: 0.5rem; margin-bottom: 0.5rem;">Get up to 25% off rental cars with Hertz</h3>
+            <p style="color: #94a3b8; font-size: 0.95rem; line-height: 1.4;">Pro users get an exclusive discount code on Hertz. Get Pro to unlock deal.</p>
+        </div>
+        <form method="POST" action="{% url 'claim_deal' %}">
+            {% csrf_token %}
+            <button type="submit" style="background: #ef4444; color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 2rem; font-weight: bold; cursor: pointer;">Unlock deal</button>
+        </form>
+    </div>
+
+    <!-- Deal 3 -->
+    <div style="display: flex; align-items: center; border-bottom: 1px solid var(--glass-border); padding-bottom: 2rem; margin-bottom: 2rem;">
+        <div style="width: 150px; height: 150px; border-radius: 1rem; background: white; display: flex; align-items: center; justify-content: center; margin-right: 1.5rem;">
+            <span style="color: #ef4444; font-weight: 900; font-size: 2rem;">AVIS</span>
+        </div>
+        <div style="flex: 1;">
+            <span style="background: #f59e0b; color: white; padding: 0.2rem 0.6rem; border-radius: 0.3rem; font-size: 0.7rem; font-weight: bold; text-transform: uppercase;">Pro Only Deal</span>
+            <h3 style="font-size: 1.4rem; margin-top: 0.5rem; margin-bottom: 0.5rem;">Get up to 20% off rental cars with Avis</h3>
+            <p style="color: #94a3b8; font-size: 0.95rem; line-height: 1.4;">Pro users get an exclusive discount code on Avis. Get Pro to unlock deal.</p>
+        </div>
+        <button style="background: #ef4444; color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 2rem; font-weight: bold; cursor: pointer;">Unlock deal</button>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass-panel" style="margin: 2rem 0; padding: 3rem;">
+    <h2 style="font-size: 3rem; text-align: center; margin-bottom: 1rem;">Discover Activities & Hotels</h2>
+    <p style="text-align: center; color: #94a3b8; font-size: 1.2rem; margin-bottom: 3rem;">Find unique experiences, local food tours, and thrilling adventures.</p>
+    
+    <div style="max-width: 800px; margin: 0 auto 4rem; display: flex; gap: 1rem;">
+        <input type="text" placeholder="Search for Scuba Diving, Food Walks..." style="flex: 1; padding: 1.5rem; border-radius: 1rem; border: none; background: rgba(255,255,255,0.1); color: white; font-size: 1.2rem; outline: none;">
+        
+        <select style="padding: 1.5rem; border-radius: 1rem; border: none; background: rgba(255,255,255,0.1); color: white; font-size: 1.2rem; outline: none;">
+            <option>All Types</option>
+            <option>Adventure</option>
+            <option>Food</option>
+            <option>Relaxation</option>
+            <option>Sightseeing</option>
+        </select>
+
+        <button class="btn" style="border-radius: 1rem; padding: 1.5rem 3rem; font-size: 1.2rem;">Filter</button>
+    </div>
+
+    <!-- Dreamy Image Grids -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem;">
+        
+        <!-- Activity Card 1 -->
+        <div style="border-radius: 1rem; overflow: hidden; position: relative; background: rgba(30,41,59,0.8); border: 1px solid var(--glass-border); display: flex; flex-direction: column;">
+            <img src="https://picsum.photos/seed/scuba/600/400" style="width: 100%; height: 200px; object-fit: cover;">
+            <div style="padding: 1.5rem; flex: 1;">
+                <span style="background: rgba(16, 185, 129, 0.2); color: #10b981; padding: 0.3rem 0.8rem; border-radius: 2rem; font-size: 0.8rem; font-weight: bold;">Adventure</span>
+                <h3 style="font-size: 1.5rem; margin-top: 1rem; margin-bottom: 0.5rem;">Deep Sea Scuba Diving</h3>
+                <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 1rem;">Experience the vibrant coral reefs and exotic marine life with certified instructors.</p>
+                
+                <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--glass-border); padding-top: 1rem; margin-top: auto;">
+                    <span style="font-weight: bold; font-size: 1.2rem;">$120 / person</span>
+                    <button class="btn" style="padding: 0.5rem 1rem; font-size: 0.9rem;" onclick="openModal('Deep Sea Scuba Diving', 120)">Add</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity Card 2 -->
+        <div style="border-radius: 1rem; overflow: hidden; position: relative; background: rgba(30,41,59,0.8); border: 1px solid var(--glass-border); display: flex; flex-direction: column;">
+            <img src="https://picsum.photos/seed/foodtour/600/400" style="width: 100%; height: 200px; object-fit: cover;">
+            <div style="padding: 1.5rem; flex: 1;">
+                <span style="background: rgba(245, 158, 11, 0.2); color: #f59e0b; padding: 0.3rem 0.8rem; border-radius: 2rem; font-size: 0.8rem; font-weight: bold;">Food</span>
+                <h3 style="font-size: 1.5rem; margin-top: 1rem; margin-bottom: 0.5rem;">Old City Street Food Tour</h3>
+                <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 1rem;">Taste the authentic flavors of the old city guided by a local culinary expert.</p>
+                
+                <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--glass-border); padding-top: 1rem; margin-top: auto;">
+                    <span style="font-weight: bold; font-size: 1.2rem;">$45 / person</span>
+                    <button class="btn" style="padding: 0.5rem 1rem; font-size: 0.9rem;" onclick="openModal('Old City Street Food Tour', 45)">Add</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity Card 3 -->
+        <div style="border-radius: 1rem; overflow: hidden; position: relative; background: rgba(30,41,59,0.8); border: 1px solid var(--glass-border); display: flex; flex-direction: column;">
+            <img src="https://picsum.photos/seed/museum/600/400" style="width: 100%; height: 200px; object-fit: cover;">
+            <div style="padding: 1.5rem; flex: 1;">
+                <span style="background: rgba(59, 130, 246, 0.2); color: #3b82f6; padding: 0.3rem 0.8rem; border-radius: 2rem; font-size: 0.8rem; font-weight: bold;">Sightseeing</span>
+                <h3 style="font-size: 1.5rem; margin-top: 1rem; margin-bottom: 0.5rem;">Royal Palace Guided Tour</h3>
+                <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 1rem;">Walk through centuries of history inside the grand palace with priority access.</p>
+                
+                <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--glass-border); padding-top: 1rem; margin-top: auto;">
+                    <span style="font-weight: bold; font-size: 1.2rem;">$85 / person</span>
+                    <button class="btn" style="padding: 0.5rem 1rem; font-size: 0.9rem;" onclick="openModal('Royal Palace Guided Tour', 85)">Add</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Modal for Adding to Trip -->
+<div id="tripModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center;">
+    <div style="background: #1e293b; padding: 3rem; border-radius: 1rem; max-width: 500px; width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1);">
+        <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: white;">Add <span id="modalItemName" style="color: #3b82f6;"></span> to Trip</h3>
+        <p style="color: #94a3b8; margin-bottom: 2rem;">Select which of your upcoming trips you want to add this activity to.</p>
+        
+        <form method="POST" action="{% url 'add_item_to_trip' %}">
+            {% csrf_token %}
+            <input type="hidden" name="name" id="inputName">
+            <input type="hidden" name="cost" id="inputCost">
+            
+            <select name="trip_id" required style="width: 100%; padding: 1rem; border-radius: 0.5rem; background: rgba(0,0,0,0.3); color: white; border: 1px solid rgba(255,255,255,0.2); margin-bottom: 2rem; font-size: 1.1rem; outline: none;">
+                <option value="" disabled selected>Select a Trip</option>
+                {% for trip in request.user.trips.all %}
+                    <option value="{{ trip.id }}">{{ trip.name }} ({{ trip.start_date|date:"M j" }})</option>
+                {% endfor %}
+            </select>
+            
+            <div style="display: flex; gap: 1rem;">
+                <button type="button" onclick="closeModal()" style="flex: 1; padding: 1rem; background: rgba(255,255,255,0.1); color: white; border: none; border-radius: 0.5rem; cursor: pointer; font-weight: bold;">Cancel</button>
+                <button type="submit" style="flex: 1; padding: 1rem; background: #3b82f6; color: white; border: none; border-radius: 0.5rem; cursor: pointer; font-weight: bold;">Confirm Add</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function openModal(name, cost) {
+        document.getElementById('modalItemName').innerText = name;
+        document.getElementById('inputName').value = name;
+        document.getElementById('inputCost').value = cost;
+        document.getElementById('tripModal').style.display = 'flex';
+    }
+    
+    function closeModal() {
+        document.getElementById('tripModal').style.display = 'none';
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="glass-panel" style="max-width: 900px; margin: 2rem auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h2 style="font-size: 2.5rem;">Budget & Cost Breakdown</h2>
+        <a href="{% url 'trip_detail' trip.id %}" class="btn">← Back to Itinerary</a>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;">
+        <!-- Chart Canvas -->
+        <div style="position: relative; height: 300px;">
+            <canvas id="budgetChart"></canvas>
+        </div>
+        
+        <!-- Summary Stats -->
+        <div style="display: flex; flex-direction: column; justify-content: center;">
+            <h3 style="color: #94a3b8; margin-bottom: 1rem;">Total Budget Limit</h3>
+            <p style="font-size: 3rem; font-weight: 800; color: #10b981; margin-bottom: 2rem;">${{ trip.budget_limit }}</p>
+            
+            <h3 style="color: #94a3b8; margin-bottom: 1rem;">Estimated Current Cost</h3>
+            <p style="font-size: 2.5rem; font-weight: 800; color: #f59e0b;">$2,450.00</p>
+            
+            <div style="margin-top: 2rem; background: rgba(244, 63, 94, 0.1); padding: 1rem; border-left: 4px solid #f43f5e; border-radius: 0.5rem;">
+                <strong style="color: #f43f5e;">Alert:</strong> You are nearing your budget limit for 'Transport'. Try booking alternate flights.
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Initialize Chart.js Pie Chart with Dummy Advanced Data to show Visuals
+    const ctx = document.getElementById('budgetChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Flights/Transport', 'Accommodation', 'Food & Dining', 'Activities/Tours'],
+            datasets: [{
+                data: [800, 1000, 400, 250],
+                backgroundColor: [
+                    'rgba(59, 130, 246, 0.8)',
+                    'rgba(139, 92, 246, 0.8)',
+                    'rgba(16, 185, 129, 0.8)',
+                    'rgba(245, 158, 11, 0.8)'
+                ],
+                borderColor: 'rgba(30, 41, 59, 1)',
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { color: '#f8fafc', font: { family: 'Outfit', size: 14 } }
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}
